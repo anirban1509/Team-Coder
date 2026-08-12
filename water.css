@@ -1,0 +1,1038 @@
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: #f4f9fc;
+
+    color: #263238;
+
+    min-height: 100vh;
+
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.water-navbar {
+
+    height: 70px;
+
+    background: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 45px;
+
+    box-shadow:
+        0 3px 15px
+        rgba(0, 0, 0, 0.07);
+
+}
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 21px;
+
+    font-weight: 700;
+
+    color: #0789a8;
+
+}
+
+.brand i {
+
+    font-size: 25px;
+
+}
+
+.nav-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+.nav-right a {
+
+    text-decoration: none;
+
+    color: #0789a8;
+
+    background: #eaf8fc;
+
+    padding: 10px 16px;
+
+    border-radius: 9px;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+
+}
+
+.nav-right a:hover {
+
+    background: #0789a8;
+
+    color: white;
+
+}
+
+.theme-button {
+
+    width: 40px;
+
+    height: 40px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #edf7fa;
+
+    color: #0789a8;
+
+    cursor: pointer;
+
+    font-size: 17px;
+
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+.water-container {
+
+    width: 92%;
+
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 45px 0;
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.water-header {
+
+    text-align: center;
+
+    margin-bottom: 35px;
+
+}
+
+.header-icon {
+
+    width: 75px;
+
+    height: 75px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin: auto;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0789a8,
+            #21c5dc
+        );
+
+    color: white;
+
+    font-size: 30px;
+
+    box-shadow:
+        0 10px 25px
+        rgba(7, 137, 168, 0.2);
+
+}
+
+.water-header h1 {
+
+    margin-top: 18px;
+
+    color: #0789a8;
+
+    font-size: 36px;
+
+}
+
+.water-header p {
+
+    color: #718087;
+
+    margin-top: 8px;
+
+    font-size: 16px;
+
+}
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.card {
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 8px 30px
+        rgba(0, 0, 0, 0.06);
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #0789a8,
+            #21c5dc
+        );
+
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.section-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+}
+
+.section-heading i {
+
+    color: #0789a8;
+
+    font-size: 22px;
+
+}
+
+.section-heading h2 {
+
+    color: #087f8c;
+
+    font-size: 23px;
+
+}
+
+.description {
+
+    color: #707c82;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* =========================================
+   WATER SUMMARY
+========================================= */
+
+.water-summary-content {
+
+    display: grid;
+
+    grid-template-columns:
+        250px 1fr;
+
+    gap: 40px;
+
+    align-items: center;
+
+}
+
+
+/* =========================================
+   WATER CIRCLE
+========================================= */
+
+.water-circle {
+
+    width: 200px;
+
+    height: 200px;
+
+    border-radius: 50%;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        conic-gradient(
+            #0789a8 0deg,
+            #21c5dc 0deg,
+            #e6f1f4 0deg
+        );
+
+    position: relative;
+
+}
+
+.water-circle::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 165px;
+
+    height: 165px;
+
+    border-radius: 50%;
+
+    background: white;
+
+}
+
+.circle-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    color: #0789a8;
+
+}
+
+.circle-content i {
+
+    display: block;
+
+    font-size: 25px;
+
+    margin-bottom: 5px;
+
+}
+
+.circle-content span {
+
+    font-size: 34px;
+
+    font-weight: 700;
+
+}
+
+.circle-content small {
+
+    display: block;
+
+    color: #75838a;
+
+}
+
+
+/* =========================================
+   PROGRESS
+========================================= */
+
+.water-goal h3 {
+
+    color: #526067;
+
+    margin-bottom: 15px;
+
+}
+
+.water-goal strong {
+
+    color: #0789a8;
+
+}
+
+.progress-container {
+
+    width: 100%;
+
+    height: 14px;
+
+    background: #e6eef1;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+}
+
+.progress-bar {
+
+    height: 100%;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #0789a8,
+            #21c5dc
+        );
+
+    transition: width 0.5s ease;
+
+}
+
+.progress-info {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 10px;
+
+    color: #75838a;
+
+    font-size: 13px;
+
+}
+
+.water-status {
+
+    margin-top: 15px;
+
+    color: #087f8c;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   WATER BUTTONS
+========================================= */
+
+.water-buttons {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+}
+
+.water-button {
+
+    padding: 20px 10px;
+
+    border: 1px solid #d9e8ec;
+
+    border-radius: 14px;
+
+    background: #f9fdfe;
+
+    color: #087f8c;
+
+    cursor: pointer;
+
+    font-weight: 700;
+
+    transition: 0.25s;
+
+}
+
+.water-button i {
+
+    display: block;
+
+    font-size: 27px;
+
+    margin-bottom: 10px;
+
+}
+
+.water-button:hover {
+
+    transform: translateY(-4px);
+
+    background: #0789a8;
+
+    color: white;
+
+    box-shadow:
+        0 8px 20px
+        rgba(7, 137, 168, 0.2);
+
+}
+
+
+/* =========================================
+   CUSTOM WATER
+========================================= */
+
+.custom-water {
+
+    margin-top: 25px;
+
+}
+
+.custom-water label {
+
+    display: block;
+
+    font-weight: 600;
+
+    margin-bottom: 8px;
+
+    color: #4d5c62;
+
+}
+
+.custom-input {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.custom-input input {
+
+    width: 220px;
+
+    padding: 12px;
+
+    border: 1px solid #d7e3e7;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    font-size: 15px;
+
+}
+
+.custom-input input:focus {
+
+    border-color: #0789a8;
+
+}
+
+.custom-input button {
+
+    padding: 12px 18px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #0789a8;
+
+    color: white;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+.water-message {
+
+    margin-top: 12px;
+
+    color: #0789a8;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   WATER LOG
+========================================= */
+
+.water-log-item {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 14px;
+
+    margin-bottom: 10px;
+
+    background: #f5fbfc;
+
+    border-radius: 10px;
+
+}
+
+.water-log-item .log-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.water-log-item i {
+
+    color: #0789a8;
+
+    font-size: 20px;
+
+}
+
+.log-time {
+
+    color: #718087;
+
+    font-size: 13px;
+
+}
+
+.log-amount {
+
+    color: #0789a8;
+
+    font-weight: 700;
+
+}
+
+.empty-log {
+
+    text-align: center;
+
+    padding: 30px;
+
+    color: #8a989e;
+
+}
+
+.empty-log i {
+
+    font-size: 35px;
+
+    color: #b8dce3;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* =========================================
+   GOAL SETTING
+========================================= */
+
+.goal-input {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.goal-input input {
+
+    width: 200px;
+
+    padding: 12px;
+
+    border: 1px solid #d7e3e7;
+
+    border-radius: 9px;
+
+    font-size: 15px;
+
+    outline: none;
+
+}
+
+.goal-input button {
+
+    padding: 12px 18px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #0789a8;
+
+    color: white;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+
+/* =========================================
+   TIPS
+========================================= */
+
+.water-tips {
+
+    margin-top: 40px;
+
+}
+
+.water-tips > h2 {
+
+    text-align: center;
+
+    color: #087f8c;
+
+    margin-bottom: 20px;
+
+}
+
+.tips-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+}
+
+.tip-card {
+
+    background: white;
+
+    padding: 23px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 6px 20px
+        rgba(0, 0, 0, 0.05);
+
+    transition: 0.3s;
+
+}
+
+.tip-card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+.tip-card i {
+
+    color: #0789a8;
+
+    font-size: 25px;
+
+    margin-bottom: 12px;
+
+}
+
+.tip-card h3 {
+
+    color: #087f8c;
+
+    font-size: 16px;
+
+    margin-bottom: 8px;
+
+}
+
+.tip-card p {
+
+    color: #748087;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================
+   DISCLAIMER
+========================================= */
+
+.water-disclaimer {
+
+    margin-top: 25px;
+
+    padding: 15px;
+
+    background: #edf8fa;
+
+    border-left: 4px solid #0789a8;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    gap: 12px;
+
+    color: #52666b;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+.water-disclaimer i {
+
+    color: #0789a8;
+
+    font-size: 19px;
+
+}
+
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark {
+
+    background: #172126;
+
+    color: #edf4f5;
+
+}
+
+body.dark .water-navbar,
+body.dark .card,
+body.dark .tip-card {
+
+    background: #213038;
+
+}
+
+body.dark .water-header p,
+body.dark .description,
+body.dark .tip-card p {
+
+    color: #b7c4c8;
+
+}
+
+body.dark .section-heading h2,
+body.dark .water-tips h2,
+body.dark .tip-card h3 {
+
+    color: #52d4d8;
+
+}
+
+body.dark .water-circle::before {
+
+    background: #213038;
+
+}
+
+body.dark .water-button {
+
+    background: #263a42;
+
+    border-color: #405159;
+
+    color: #8eeaf0;
+
+}
+
+body.dark .water-log-item {
+
+    background: #263a42;
+
+}
+
+body.dark .custom-input input,
+body.dark .goal-input input {
+
+    background: #172126;
+
+    color: white;
+
+    border-color: #405159;
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+
+    .water-summary-content {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .water-buttons {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+    .tips-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .water-navbar {
+
+        padding: 0 15px;
+
+    }
+
+    .brand {
+
+        font-size: 17px;
+
+    }
+
+    .nav-right a {
+
+        font-size: 12px;
+
+        padding: 8px 10px;
+
+    }
+
+    .water-container {
+
+        width: 94%;
+
+        padding-top: 30px;
+
+    }
+
+    .water-header h1 {
+
+        font-size: 29px;
+
+    }
+
+    .card {
+
+        padding: 20px;
+
+    }
+
+    .water-buttons {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+    .tips-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .custom-input {
+
+        flex-wrap: wrap;
+
+    }
+
+    .goal-input {
+
+        flex-wrap: wrap;
+
+    }
+
+}

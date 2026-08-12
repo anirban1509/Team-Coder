@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sleep Tracker | AI HealthCare</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Sleep CSS -->
+    <link rel="stylesheet" href="sleep.css">
+
+</head>
+
+
+<body>
+
+    <!-- =====================================
+         NAVBAR
+    ====================================== -->
+
+    <nav class="sleep-navbar">
+
+        <div class="brand">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            <span>AI HealthCare</span>
+
+        </div>
+
+
+        <div class="nav-right">
+
+            <a href="dashboard.html">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Dashboard
+
+            </a>
+
+            <button
+                id="themeToggle"
+                class="theme-button"
+                title="Toggle dark mode"
+            >
+
+                <i class="fa-solid fa-moon"></i>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================
+         MAIN
+    ====================================== -->
+
+    <main class="sleep-container">
+
+
+        <!-- HEADER -->
+
+        <section class="sleep-header">
+
+            <div class="header-icon">
+
+                <i class="fa-solid fa-bed"></i>
+
+            </div>
+
+            <h1>Sleep Tracker</h1>
+
+            <p>
+                Track your sleep schedule and monitor
+                your nightly rest.
+            </p>
+
+        </section>
+
+
+
+        <!-- =====================================
+             TODAY'S SLEEP
+        ====================================== -->
+
+        <section class="sleep-summary card">
+
+            <div class="section-heading">
+
+                <i class="fa-solid fa-moon"></i>
+
+                <h2>Today's Sleep</h2>
+
+            </div>
+
+
+            <div class="sleep-summary-content">
+
+                <div class="sleep-hours">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                    <div>
+
+                        <span id="sleepHours">
+                            0
+                        </span>
+
+                        <small>
+                            hours
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="sleep-goal">
+
+                    <p>
+                        Sleep Goal
+                        <strong>8 hours</strong>
+                    </p>
+
+
+                    <div class="progress-container">
+
+                        <div
+                            id="sleepProgress"
+                            class="progress-bar"
+                            style="width: 0%"
+                        >
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-info">
+
+                        <span id="progressPercent">
+                            0% completed
+                        </span>
+
+                        <span id="remainingHours">
+                            8 hours remaining
+                        </span>
+
+                    </div>
+
+
+                    <p
+                        id="sleepStatus"
+                        class="sleep-status"
+                    >
+                        Log your sleep to get started.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             LOG SLEEP
+        ====================================== -->
+
+        <section class="log-sleep card">
+
+            <div class="section-heading">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <h2>Log Your Sleep</h2>
+
+            </div>
+
+
+            <p class="description">
+
+                Enter the time you went to bed and
+                the time you woke up.
+
+            </p>
+
+
+            <div class="time-inputs">
+
+
+                <!-- BEDTIME -->
+
+                <div class="input-group">
+
+                    <label for="bedtime">
+
+                        <i class="fa-solid fa-moon"></i>
+
+                        Bedtime
+
+                    </label>
+
+                    <input
+                        type="time"
+                        id="bedtime"
+                    >
+
+                </div>
+
+
+
+                <!-- WAKE TIME -->
+
+                <div class="input-group">
+
+                    <label for="wakeTime">
+
+                        <i class="fa-solid fa-sun"></i>
+
+                        Wake-up Time
+
+                    </label>
+
+                    <input
+                        type="time"
+                        id="wakeTime"
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <button
+                class="calculate-button"
+                id="calculateSleep"
+            >
+
+                <i class="fa-solid fa-calculator"></i>
+
+                Calculate Sleep
+
+            </button>
+
+
+
+            <div class="manual-entry">
+
+                <span>
+                    Or enter sleep duration
+                </span>
+
+                <div class="manual-input">
+
+                    <input
+                        type="number"
+                        id="manualHours"
+                        min="0"
+                        max="24"
+                        step="0.1"
+                        placeholder="Example: 7.5"
+                    >
+
+                    <span>hours</span>
+
+                </div>
+
+            </div>
+
+
+
+            <button
+                class="save-button"
+                id="saveSleep"
+            >
+
+                <i class="fa-solid fa-plus"></i>
+
+                Save Sleep
+
+            </button>
+
+
+            <p
+                id="calculationMessage"
+                class="calculation-message"
+            ></p>
+
+        </section>
+
+
+
+        <!-- =====================================
+             SLEEP QUALITY
+        ====================================== -->
+
+        <section class="quality-card card">
+
+            <div class="section-heading">
+
+                <i class="fa-solid fa-star"></i>
+
+                <h2>Sleep Quality</h2>
+
+            </div>
+
+
+            <p class="description">
+
+                How would you rate your sleep?
+
+            </p>
+
+
+            <div class="quality-options">
+
+
+                <button
+                    class="quality-button"
+                    data-quality="Poor"
+                >
+
+                    😴
+
+                    <span>Poor</span>
+
+                </button>
+
+
+                <button
+                    class="quality-button"
+                    data-quality="Fair"
+                >
+
+                    😐
+
+                    <span>Fair</span>
+
+                </button>
+
+
+                <button
+                    class="quality-button"
+                    data-quality="Good"
+                >
+
+                    🙂 
+
+                    <span>Good</span>
+
+                </button>
+
+
+                <button
+                    class="quality-button"
+                    data-quality="Excellent"
+                >
+
+                    😊
+
+                    <span>Excellent</span>
+
+                </button>
+
+            </div>
+
+
+            <p
+                id="qualityMessage"
+                class="quality-message"
+            ></p>
+
+        </section>
+
+
+
+        <!-- =====================================
+             SLEEP TIPS
+        ====================================== -->
+
+        <section class="sleep-tips">
+
+            <h2>
+                Healthy Sleep Tips
+            </h2>
+
+
+            <div class="tips-grid">
+
+
+                <div class="tip-card">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    <h3>
+                        Consistent Schedule
+                    </h3>
+
+                    <p>
+                        Try to maintain a regular
+                        bedtime and wake-up schedule.
+                    </p>
+
+                </div>
+
+
+                <div class="tip-card">
+
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+
+                    <h3>
+                        Reduce Screen Time
+                    </h3>
+
+                    <p>
+                        Consider limiting screen use
+                        before bedtime.
+                    </p>
+
+                </div>
+
+
+                <div class="tip-card">
+
+                    <i class="fa-solid fa-mug-hot"></i>
+
+                    <h3>
+                        Relax Before Bed
+                    </h3>
+
+                    <p>
+                        Create a calming routine to
+                        help prepare for sleep.
+                    </p>
+
+                </div>
+
+
+                <div class="tip-card">
+
+                    <i class="fa-solid fa-bed"></i>
+
+                    <h3>
+                        Comfortable Environment
+                    </h3>
+
+                    <p>
+                        Keep your sleeping environment
+                        comfortable and relaxing.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             DISCLAIMER
+        ====================================== -->
+
+        <div class="sleep-disclaimer">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <p>
+                Sleep tracking is intended for general
+                wellness purposes and does not diagnose
+                sleep disorders or replace professional
+                medical advice.
+            </p>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- JavaScript -->
+
+    <script src="sleep.js"></script>
+
+</body>
+
+</html>

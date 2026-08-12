@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Assistant</title>
+<link rel="stylesheet" href="cmnstyle.css">
+</head>
+
+<body>
+
+<nav>
+<div class="logo">❤️ HealthMate AI</div>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="ai-assistant.html">AI Assistant</a></li>
+<li><a href="symptom-checker.html">Symptom Checker</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+</nav>
+
+<section>
+
+<h1>AI Health Assistant</h1>
+
+<p>
+
+Hello! I'm your AI Health Assistant.
+
+Ask health-related questions, receive wellness tips, and get basic symptom guidance.
+
+</p>
+
+<div id="aiBackendStatus" style="max-width: 600px; margin: 0 auto 20px; padding: 12px 14px; background: #eef3ff; border-radius: 10px; color: #0d3b76; font-weight: 600;">
+    Backend status: checking...
+</div>
+
+<textarea id="aiQuestion" placeholder="Ask your health question..." rows="6"></textarea>
+
+<br><br>
+
+<button id="askBtn">Ask AI</button>
+
+<div id="aiResponse" style="max-width: 600px; margin: 30px auto 0; padding: 20px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: none; text-align: left;">
+    <h3 style="color: #0b5ed7; margin-bottom: 10px;">🤖 AI Response:</h3>
+    <p id="aiAnswer" style="color: #333; line-height: 1.6;"></p>
+</div>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const askBtn = document.getElementById("askBtn");
+    const aiQuestion = document.getElementById("aiQuestion");
+    const aiResponse = document.getElementById("aiResponse");
+    const aiAnswer = document.getElementById("aiAnswer");
+
+    if (askBtn && aiQuestion) {
+        askBtn.addEventListener("click", async () => {
+            const question = aiQuestion.value.trim();
+            if (!question) {
+                alert("Please enter a health question.");
+                return;
+            }
+
+            aiResponse.style.display = "block";
+            aiAnswer.innerHTML = "<em>Analyzing your query...</em>";
+
+            try {
+                const apiBase = (window.APP_CONFIG && window.APP_CONFIG.API_BASE_URL) || "";
+                const response = await fetch(`${apiBase}/api/ai/question`, {
+                    method: "POST",
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ question })
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    aiAnswer.textContent = `Recommendation: ${result.answer}`;
+                } else {
+                    aiAnswer.textContent = `Error: ${result.message || "Unable to get AI guidance."}`;
+                }
+            } catch (error) {
+                console.error(error);
+                aiAnswer.textContent = "Error: Unable to connect to the backend. Please try again later.";
+            }
+        });
+    }
+
+    async function updateBackendStatus() {
+        const statusBox = document.getElementById("aiBackendStatus");
+        if (!statusBox) return;
+
+        try {
+            const apiBase = (window.APP_CONFIG && window.APP_CONFIG.API_BASE_URL) || "";
+            const response = await fetch(`${apiBase}/api/status`);
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                const portText = result.port ? ` (port ${result.port})` : "";
+                const geminiStatus = result.geminiEnabled
+                    ? `Gemini AI: enabled (${result.geminiModel})`
+                    : "Gemini AI: disabled";
+                statusBox.textContent = `Backend status: ${result.message || "online"}${portText} | ${geminiStatus}`;
+            } else {
+                statusBox.textContent = "Backend status: offline";
+            }
+        } catch (error) {
+            console.error(error);
+            statusBox.textContent = "Backend status: offline";
+        }
+    }
+
+    updateBackendStatus();
+});
+</script>
+<script src="script.js"></script>
+</body>
+</html>

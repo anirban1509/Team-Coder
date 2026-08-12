@@ -1,0 +1,64 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  passwordHash String?
+  name         String
+  phone        String?
+  age          Int?
+  gender       String?
+  googleId     String?       @unique
+  role         String        @default("PATIENT")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  healthStats  HealthStat[]
+  symptomLogs  SymptomLog[]
+  records      MedicalRecord[]
+}
+
+model HealthStat {
+  id             String   @id @default(uuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weightKg       Float?
+  heightCm       Float?
+  bmi            Float?
+  waterDrankL    Float    @default(0)
+  sleepHours     Float    @default(0)
+  steps          Int      @default(0)
+  caloriesBurned Int      @default(0)
+  date           DateTime @default(now())
+}
+
+model SymptomLog {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  symptomsText String
+  severity     Int
+  duration     String
+  gender       String
+  age          Int
+  aiAnalysis   Json
+  createdAt    DateTime @default(now())
+}
+
+model MedicalRecord {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title      String
+  category   String
+  fileUrl    String
+  mimeType   String
+  fileSize   Int
+  uploadedAt DateTime @default(now())
+}

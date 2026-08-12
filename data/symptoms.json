@@ -1,0 +1,224 @@
+[
+  {
+    "symptoms": "fever",
+    "age": "21",
+    "gender": "Male",
+    "duration": "1–2 Days",
+    "severity": 2,
+    "result": {
+      "disease": "Seasonal Flu",
+      "risk": "Low",
+      "riskClass": "low",
+      "confidence": 88,
+      "recommendations": [
+        "Drink plenty of water.",
+        "Take adequate rest.",
+        "Eat nutritious food.",
+        "Monitor your body temperature."
+      ],
+      "generatedAt": "2026-08-07T21:37:46.968Z"
+    }
+  },
+  {
+    "symptoms": "fever",
+    "age": "20",
+    "gender": "Male",
+    "duration": "1–2 Days",
+    "severity": 3,
+    "result": {
+      "disease": "Seasonal Flu",
+      "risk": "Low",
+      "riskClass": "low",
+      "confidence": 88,
+      "recommendations": [
+        "Drink plenty of water.",
+        "Take adequate rest.",
+        "Eat nutritious food.",
+        "Monitor your body temperature."
+      ],
+      "generatedAt": "2026-08-08T04:59:55.417Z"
+    }
+  },
+  {
+    "symptoms": "headache",
+    "age": "20",
+    "gender": "Male",
+    "duration": "1–2 Days",
+    "severity": 3,
+    "result": {
+      "disease": "General Viral Infection",
+      "risk": "Low",
+      "riskClass": "low",
+      "confidence": 80,
+      "recommendations": [
+        "Drink plenty of water.",
+        "Take adequate rest.",
+        "Eat nutritious food.",
+        "Reduce screen time."
+      ],
+      "generatedAt": "2026-08-08T05:01:35.048Z"
+    }
+  },
+  {
+    "symptoms": "high fever",
+    "age": "20",
+    "gender": "male",
+    "duration": "5",
+    "severity": "5",
+    "result": {
+      "disease": "Seasonal Flu",
+      "risk": "Low",
+      "riskClass": "low",
+      "confidence": 88,
+      "recommendations": [
+        "Drink plenty of water.",
+        "Take adequate rest.",
+        "Eat nutritious food.",
+        "Monitor your body temperature."
+      ],
+      "generatedAt": "2026-08-08T05:03:58.340Z"
+    }
+  },
+  {
+    "userEmail": "admin@gmail.com",
+    "symptoms": "fever and cough",
+    "age": "21",
+    "gender": "Male",
+    "duration": "2 days",
+    "severity": 4,
+    "result": {
+      "disease": "A respiratory infection may be possible",
+      "risk": "Low",
+      "riskClass": "low",
+      "confidence": null,
+      "recommendations": [
+        "Rest and stay hydrated unless a clinician has told you to restrict fluids.",
+        "Monitor whether symptoms improve, persist, or worsen.",
+        "Consider speaking with a qualified healthcare professional if symptoms persist or concern you.",
+        "Monitor your temperature and consider testing or clinical advice if symptoms worsen."
+      ],
+      "generatedAt": "2026-08-08T16:10:13.317Z"
+    }
+  },
+  {
+    "userEmail": "admin@gmail.com",
+    "symptoms": "fever and cough",
+    "age": "21",
+    "gender": "Male",
+    "duration": "2 days",
+    "severity": 4,
+    "result": {
+      "disease": "A respiratory infection may be possible",
+      "risk": "Low",
+      "riskClass": "low",
+      "confidence": null,
+      "recommendations": [
+        "Rest and stay hydrated unless a clinician has told you to restrict fluids.",
+        "Monitor whether symptoms improve, persist, or worsen.",
+        "Consider speaking with a qualified healthcare professional if symptoms persist or concern you.",
+        "Monitor your temperature and consider testing or clinical advice if symptoms worsen."
+      ],
+      "generatedAt": "2026-08-08T16:12:45.856Z"
+    }
+  },
+  {
+    "userEmail": "anirbanbca1509@gmail.com",
+    "symptoms": "fever",
+    "age": "22",
+    "gender": "Female",
+    "duration": "3–5 Days",
+    "severity": 4,
+    "result": {
+      "disease": "Non-specific symptoms",
+      "risk": "Low",
+      "riskClass": "low",
+      "confidence": null,
+      "recommendations": [
+        "Rest and stay hydrated unless a clinician has told you to restrict fluids.",
+        "Monitor whether symptoms improve, persist, or worsen.",
+        "Consider speaking with a qualified healthcare professional if symptoms persist or concern you."
+      ],
+      "generatedAt": "2026-08-11T18:34:54.001Z"
+    }
+  },
+  {
+    "userEmail": "anirbanbca1509@gmail.com",
+    "symptoms": "fever",
+    "age": "20",
+    "gender": "Male",
+    "duration": "1–2 Days",
+    "severity": 5,
+    "result": {
+      "disease": "Non-specific symptoms",
+      "risk": "Moderate",
+      "riskClass": "medium",
+      "confidence": null,
+      "recommendations": [
+        "Rest and stay hydrated unless a clinician has told you to restrict fluids.",
+        "Monitor whether symptoms improve, persist, or worsen.",
+        "Consider speaking with a qualified healthcare professional if symptoms persist or concern you."
+      ],
+      "generatedAt": "2026-08-12T14:59:02.650Z"
+    }
+  },
+  {
+    "userEmail": "anirbanbca1509@gmail.com",
+    "symptoms": "fever",
+    "age": "20",
+    "gender": "Male",
+    "duration": "1–2 Days",
+    "severity": 3,
+    "result": {
+      "disease": "Non-specific symptoms",
+      "risk": "Low",
+      "riskClass": "low",
+      "confidence": null,
+      "recommendations": [
+        "Rest and stay hydrated unless a clinician has told you to restrict fluids.",
+        "Monitor whether symptoms improve, persist, or worsen.",
+        "Consider speaking with a qualified healthcare professional if symptoms persist or concern you."
+      ],
+      "generatedAt": "2026-08-12T15:03:35.839Z"
+    }
+  },
+  {
+    "userEmail": "anirbanbca1509@gmail.com",
+    "symptoms": "fever",
+    "age": "20",
+    "gender": "Male",
+    "duration": "More than a Week",
+    "severity": 7,
+    "result": {
+      "disease": "Non-specific symptoms",
+      "risk": "Moderate",
+      "riskClass": "medium",
+      "confidence": null,
+      "recommendations": [
+        "Rest and stay hydrated unless a clinician has told you to restrict fluids.",
+        "Monitor whether symptoms improve, persist, or worsen.",
+        "Consider speaking with a qualified healthcare professional if symptoms persist or concern you."
+      ],
+      "generatedAt": "2026-08-12T15:03:47.261Z"
+    }
+  },
+  {
+    "userEmail": "anirbanbca1509@gmail.com",
+    "symptoms": "fever",
+    "age": "20",
+    "gender": "Male",
+    "duration": "1–2 Days",
+    "severity": 3,
+    "result": {
+      "disease": "Non-specific symptoms",
+      "risk": "Low",
+      "riskClass": "low",
+      "confidence": null,
+      "recommendations": [
+        "Rest and stay hydrated unless a clinician has told you to restrict fluids.",
+        "Monitor whether symptoms improve, persist, or worsen.",
+        "Consider speaking with a qualified healthcare professional if symptoms persist or concern you."
+      ],
+      "generatedAt": "2026-08-12T15:53:59.146Z"
+    }
+  }
+]

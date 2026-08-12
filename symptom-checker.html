@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthMate AI | Symptom Checker</title>
+    <link rel="stylesheet" href="cmnstyle.css">
+    <link rel="stylesheet" href="symptom-checker.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+            HealthMate AI
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="ai-assistant.html">AI Assistant</a></li>
+            <li><a href="symptom-checker.html" class="active">Symptom Checker</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html" class="login-btn">Login</a></li>
+        </ul>
+    </nav>
+
+    <section class="symptom-hero">
+        <div class="hero-text">
+            <h1>AI Symptom Checker</h1>
+            <p>Quickly analyze your symptoms and get personalized guidance. This symptom checker provides an intelligent health summary to help you decide whether to rest, hydrate, or seek medical care.</p>
+            <a href="#checker" class="btn">Start Symptom Check</a>
+        </div>
+        <div class="hero-image">
+            <img src="doctor.png" alt="Doctor illustration">
+        </div>
+    </section>
+
+    <section class="checker-section" id="checker">
+        <div class="checker-panel">
+            <h2>Describe your symptoms</h2>
+            <p>Enter your current symptoms, age, gender, duration, and how severe they feel.</p>
+
+            <form id="symptomForm">
+                <div class="form-row">
+                    <label for="symptoms">Symptoms</label>
+                    <textarea id="symptoms" rows="5" placeholder="e.g. fever, cough, headache" required></textarea>
+                </div>
+                <div class="form-row split">
+                    <div>
+                        <label for="age">Age</label>
+                        <input type="number" id="age" placeholder="30" min="1" required>
+                    </div>
+                    <div>
+                        <label for="gender">Gender</label>
+                        <select id="gender" required>
+                            <option value="">Select</option>
+                            <option value="female">Female</option>
+                            <option value="male">Male</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row split">
+                    <div>
+                        <label for="duration">Duration</label>
+                        <input type="text" id="duration" placeholder="2 days" required>
+                    </div>
+                    <div>
+                        <label for="severity">Severity</label>
+                        <input type="range" id="severity" min="1" max="10" value="5">
+                        <div class="range-labels"><span>1</span><span>10</span></div>
+                    </div>
+                </div>
+                <button type="submit" class="btn">Analyze Symptoms</button>
+            </form>
+        </div>
+
+        <aside class="result-panel">
+            <div class="result-header">
+                <h3>Symptom Analysis</h3>
+                <p>Review your health assessment instantly.</p>
+            </div>
+            <div class="result-card" id="analysisCard" style="display:none;">
+                <div class="result-pill" id="riskLabel"></div>
+                <h4 id="diagnosisTitle">Possible Condition</h4>
+                <p id="diagnosisDescription">Your results will appear here after analysis.</p>
+                <div class="result-stats">
+                    <div>
+                        <span>Confidence</span>
+                        <strong id="confidenceValue">--%</strong>
+                    </div>
+                    <div>
+                        <span>Risk Level</span>
+                        <strong id="riskValue">--</strong>
+                    </div>
+                </div>
+                <div class="recommendations">
+                    <h5>Recommendations</h5>
+                    <ul id="recommendationsList"></ul>
+                </div>
+            </div>
+            <div class="result-notice" id="analysisNotice">
+                <p>Enter your symptoms and click <strong>Analyze Symptoms</strong> to receive a health summary.</p>
+            </div>
+        </aside>
+    </section>
+
+    <script src="symptom-checker.js"></script>
+</body>
+</html>

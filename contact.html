@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>Contact</title>
+<link rel="stylesheet" href="cmnstyle.css">
+</head>
+
+<body>
+
+<nav>
+<div class="logo">❤️ HealthMate AI</div>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="ai-assistant.html">AI Assistant</a></li>
+<li><a href="symptom-checker.html">Symptom Checker</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+</nav>
+
+<section>
+
+<h1>Contact Us</h1>
+
+<form id="contactForm">
+
+<input type="text" id="contactName" placeholder="Your Name" required>
+
+<input type="email" id="contactEmail" placeholder="Your Email" required>
+
+<textarea id="contactMessage" placeholder="Your Message" required></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const contactForm = document.getElementById("contactForm");
+    if (contactForm) {
+        contactForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById("contactName").value.trim();
+            const email = document.getElementById("contactEmail").value.trim();
+            const message = document.getElementById("contactMessage").value.trim();
+
+            if (!name || !email || !message) {
+                alert("Please fill in all fields.");
+                return;
+            }
+
+            try {
+                const apiBase = (window.APP_CONFIG && window.APP_CONFIG.API_BASE_URL) || "";
+                const response = await fetch(`${apiBase}/api/contact`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ name, email, message })
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    alert(result.message || "Thank you for reaching out! Your message has been sent successfully.");
+                    contactForm.reset();
+                } else {
+                    alert(result.message || "Unable to send message. Please try again later.");
+                }
+            } catch (error) {
+                console.error(error);
+                alert("Unable to connect to the backend. Please try again later.");
+            }
+        });
+    }
+});
+</script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,963 @@
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: #f4f8fb;
+
+    color: #263238;
+
+    min-height: 100vh;
+
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.sleep-navbar {
+
+    height: 70px;
+
+    background: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 45px;
+
+    box-shadow:
+        0 3px 15px
+        rgba(0, 0, 0, 0.07);
+
+}
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 21px;
+
+    font-weight: 700;
+
+    color: #087f8c;
+
+}
+
+.brand i {
+
+    font-size: 25px;
+
+}
+
+.nav-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+.nav-right a {
+
+    text-decoration: none;
+
+    color: #087f8c;
+
+    background: #eaf8fa;
+
+    padding: 10px 16px;
+
+    border-radius: 9px;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+
+}
+
+.nav-right a:hover {
+
+    background: #087f8c;
+
+    color: white;
+
+}
+
+.theme-button {
+
+    width: 40px;
+
+    height: 40px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #edf5f6;
+
+    color: #087f8c;
+
+    cursor: pointer;
+
+    font-size: 17px;
+
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.sleep-container {
+
+    width: 92%;
+
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 45px 0;
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.sleep-header {
+
+    text-align: center;
+
+    margin-bottom: 35px;
+
+}
+
+.header-icon {
+
+    width: 75px;
+
+    height: 75px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin: auto;
+
+    background:
+        linear-gradient(
+            135deg,
+            #087f8c,
+            #14b8a6
+        );
+
+    color: white;
+
+    font-size: 30px;
+
+    box-shadow:
+        0 10px 25px
+        rgba(8, 127, 140, 0.2);
+
+}
+
+.sleep-header h1 {
+
+    margin-top: 18px;
+
+    color: #087f8c;
+
+    font-size: 36px;
+
+}
+
+.sleep-header p {
+
+    color: #718087;
+
+    margin-top: 8px;
+
+    font-size: 16px;
+
+}
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.card {
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 8px 30px
+        rgba(0, 0, 0, 0.06);
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #087f8c,
+            #14b8a6
+        );
+
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.section-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+}
+
+.section-heading i {
+
+    color: #10a7b5;
+
+    font-size: 22px;
+
+}
+
+.section-heading h2 {
+
+    color: #087f8c;
+
+    font-size: 23px;
+
+}
+
+.description {
+
+    color: #707c82;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* =========================================
+   SLEEP SUMMARY
+========================================= */
+
+.sleep-summary-content {
+
+    display: grid;
+
+    grid-template-columns:
+        220px 1fr;
+
+    gap: 35px;
+
+    align-items: center;
+
+}
+
+.sleep-hours {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 25px;
+
+    background: #edf9fa;
+
+    border-radius: 15px;
+
+}
+
+.sleep-hours > i {
+
+    font-size: 35px;
+
+    color: #087f8c;
+
+}
+
+.sleep-hours span {
+
+    display: block;
+
+    font-size: 34px;
+
+    font-weight: 700;
+
+    color: #087f8c;
+
+}
+
+.sleep-hours small {
+
+    color: #718087;
+
+}
+
+
+/* =========================================
+   GOAL
+========================================= */
+
+.sleep-goal p {
+
+    color: #59666c;
+
+}
+
+.sleep-goal strong {
+
+    color: #087f8c;
+
+}
+
+.progress-container {
+
+    width: 100%;
+
+    height: 12px;
+
+    background: #e8edef;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin: 13px 0;
+
+}
+
+.progress-bar {
+
+    height: 100%;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #087f8c,
+            #14b8a6
+        );
+
+    transition: width 0.5s ease;
+
+}
+
+.progress-info {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 13px;
+
+    color: #77848a;
+
+}
+
+.sleep-status {
+
+    margin-top: 12px;
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================
+   TIME INPUTS
+========================================= */
+
+.time-inputs {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 20px;
+
+}
+
+.input-group label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: 600;
+
+    color: #46545a;
+
+}
+
+.input-group label i {
+
+    color: #10a7b5;
+
+    margin-right: 6px;
+
+}
+
+.input-group input {
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #d7e0e4;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    outline: none;
+
+}
+
+.input-group input:focus {
+
+    border-color: #087f8c;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(8, 127, 140, 0.08);
+
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.calculate-button {
+
+    margin-top: 22px;
+
+    padding: 13px 20px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #e9f8fa;
+
+    color: #087f8c;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+.calculate-button:hover {
+
+    background: #087f8c;
+
+    color: white;
+
+}
+
+
+/* =========================================
+   MANUAL ENTRY
+========================================= */
+
+.manual-entry {
+
+    margin-top: 22px;
+
+    color: #68757b;
+
+}
+
+.manual-input {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 9px;
+
+}
+
+.manual-input input {
+
+    width: 180px;
+
+    padding: 12px;
+
+    border: 1px solid #d7e0e4;
+
+    border-radius: 9px;
+
+    outline: none;
+
+}
+
+.save-button {
+
+    margin-top: 18px;
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #087f8c,
+            #14b8a6
+        );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+.save-button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(8, 127, 140, 0.2);
+
+}
+
+.calculation-message {
+
+    margin-top: 12px;
+
+    color: #087f8c;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   QUALITY
+========================================= */
+
+.quality-options {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 12px;
+
+}
+
+.quality-button {
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    border: 1px solid #dce4e7;
+
+    background: #fbfcfd;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    color: #4d595e;
+
+    transition: 0.25s;
+
+}
+
+.quality-button:hover {
+
+    transform: translateY(-3px);
+
+    border-color: #10a7b5;
+
+}
+
+.quality-button.active {
+
+    background: #087f8c;
+
+    color: white;
+
+    border-color: #087f8c;
+
+}
+
+.quality-button span {
+
+    margin-left: 5px;
+
+}
+
+.quality-message {
+
+    margin-top: 15px;
+
+    text-align: center;
+
+    color: #087f8c;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   SLEEP TIPS
+========================================= */
+
+.sleep-tips {
+
+    margin-top: 40px;
+
+}
+
+.sleep-tips > h2 {
+
+    text-align: center;
+
+    color: #087f8c;
+
+    margin-bottom: 20px;
+
+}
+
+.tips-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+}
+
+.tip-card {
+
+    background: white;
+
+    padding: 23px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 6px 20px
+        rgba(0, 0, 0, 0.05);
+
+    transition: 0.3s;
+
+}
+
+.tip-card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+.tip-card i {
+
+    color: #10a7b5;
+
+    font-size: 25px;
+
+    margin-bottom: 12px;
+
+}
+
+.tip-card h3 {
+
+    color: #087f8c;
+
+    font-size: 16px;
+
+    margin-bottom: 8px;
+
+}
+
+.tip-card p {
+
+    color: #748087;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================
+   DISCLAIMER
+========================================= */
+
+.sleep-disclaimer {
+
+    margin-top: 25px;
+
+    padding: 15px;
+
+    background: #edf7f8;
+
+    border-left: 4px solid #10a7b5;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    gap: 12px;
+
+    color: #52666b;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+.sleep-disclaimer i {
+
+    color: #087f8c;
+
+    font-size: 19px;
+
+}
+
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark {
+
+    background: #172126;
+
+    color: #edf4f5;
+
+}
+
+body.dark .sleep-navbar,
+body.dark .card,
+body.dark .tip-card {
+
+    background: #213038;
+
+}
+
+body.dark .sleep-header p,
+body.dark .description,
+body.dark .manual-entry,
+body.dark .tip-card p {
+
+    color: #b7c4c8;
+
+}
+
+body.dark .section-heading h2,
+body.dark .sleep-tips h2,
+body.dark .tip-card h3 {
+
+    color: #52d4d8;
+
+}
+
+body.dark .input-group label {
+
+    color: #d8e3e5;
+
+}
+
+body.dark .input-group input,
+body.dark .manual-input input {
+
+    background: #172126;
+
+    color: white;
+
+    border-color: #405159;
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+
+    .sleep-summary-content {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .tips-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+    .quality-options {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .sleep-navbar {
+
+        padding: 0 15px;
+
+    }
+
+    .brand {
+
+        font-size: 17px;
+
+    }
+
+    .nav-right a {
+
+        font-size: 12px;
+
+        padding: 8px 10px;
+
+    }
+
+    .sleep-container {
+
+        width: 94%;
+
+        padding-top: 30px;
+
+    }
+
+    .sleep-header h1 {
+
+        font-size: 29px;
+
+    }
+
+    .card {
+
+        padding: 20px;
+
+    }
+
+    .time-inputs {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .tips-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .quality-options {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+}

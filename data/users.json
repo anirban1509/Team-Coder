@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Anirban Mondal",
+    "email": "avistar2004@gmail.com",
+    "phone": "9875678356",
+    "age": "21",
+    "gender": "Male",
+    "password": "scrypt$0456e5190fdcddac7920661bfdc2030e$274f72122c444b14b888e58fc132a96881ada5150b65661774fd8e3097a372aa8f1582c7594ec07d9261ace327d0cb3971022bd03565bc241c53da9e80da2022",
+    "registeredAt": "2026-08-07T19:38:41.833Z"
+  },
+  {
+    "name": "Anirban Mondal",
+    "email": "anirbanbca1509@gmail.com",
+    "phone": "9875678356",
+    "age": "21",
+    "gender": "Male",
+    "password": "scrypt$5fd4fedc9c8d7aa16bbec4ed268ea30b$e3394256276572735b5fe9a72beea3fd0792da27a289501abda9b0a6462c72bb411879f3bc6eee1c61e55472b1e8daec1f62064ca425a91bed87cd0d814a1786",
+    "registeredAt": "2026-08-07T20:52:56.453Z"
+  },
+  {
+    "name": "Admin",
+    "email": "admin@gmail.com",
+    "phone": "",
+    "age": "",
+    "gender": "",
+    "password": "scrypt$11c1b28bbd42b4f4bdfe8c1a1a0407bc$a103bcac3b1b14334b472c873df0c168de853230d8d6d08dfbf8cc7825343710a611b40abfcb96969a1aca2ae53927be5620fcbbe157012005caf14f277def44",
+    "registeredAt": "2026-08-08T16:09:16.309Z"
+  },
+  {
+    "name": "Test User",
+    "email": "test@example.com",
+    "phone": "1234567890",
+    "age": "30",
+    "gender": "Other",
+    "password": "scrypt$25dd5503cfaa7ac40a2ec6c051d4afff$c9e710e1e46c9dcac2bee8e77f6e97b059ae17b6933e1d6e6c84a8ed9bef0db953387c9a3d19946ca5eaa090f6d14d23df9aa5d26bfdc7ade06be31556e9dda7",
+    "registeredAt": "2026-08-09T15:27:18.825Z"
+  },
+  {
+    "name": "Moumita Mondal",
+    "email": "mondalparimal041@gmail.com",
+    "phone": "9073760869",
+    "age": "21",
+    "gender": "Female",
+    "password": "scrypt$dd9a16a57745bdbe4c1d37effafbc710$c8ff8f94597e7fc7635b488e94ab018a6f529913e97155d1d197bb22ba30fd323e268434b36879ee0e4ac11fe18c20e9e811c7978f37116cfdd1dcfcd1faeed4",
+    "registeredAt": "2026-08-10T12:41:13.998Z"
+  },
+  {
+    "name": "Nirmal Mondal",
+    "email": "anirbanm484@gmail.com",
+    "phone": "9875678356",
+    "age": "21",
+    "gender": "Male",
+    "password": "scrypt$cbb310306d6c9c308840189563d5ee97$a8025e73d71e845fb7b26360d42eadbfab5ed82f87ab1569d63a0961d79c45da93cc22ccb20014922aba20286181ca5f5f69f43bf2f62273db47eb7d11c81dae",
+    "registeredAt": "2026-08-11T19:35:27.828Z"
+  }
+]

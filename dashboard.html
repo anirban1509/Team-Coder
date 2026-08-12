@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthMate AI | Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h2>HealthMate AI</h2>
+        </div>
+
+        <div class="sidebar-data">
+            <div class="data-item">
+                <span>BMI</span>
+                <strong>22.4</strong>
+                </a>
+            </div>
+            <div class="data-item">
+                <span>Reports</span>
+                <strong>12</strong>
+            </div>
+            <div class="data-item">
+                <span>Water</span>
+                <strong>2.3L</strong>
+            </div>
+            <div class="data-item">
+                <span>Sleep</span>
+                <strong>7h 45m</strong>
+            </div>
+        </div>
+
+        <ul>
+
+            <li class="active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </li>
+
+            <li data-page="../bmi.html">
+                <i class="fa-solid fa-weight-scale"></i>
+                <a href="bmi.html" class="sidebar-link">
+                    <span>BMI Calculator</span>
+                </a>
+                <span class="badge">22.4</span>
+            </li>
+
+            <li data-page="../water.html">
+                <i class="fa-solid fa-droplet"></i>
+                <a href="water.html" class="sidebar-link"></a>
+                <span>Water Tracker</span>
+                <span class="badge">2.3L</span>
+            </li>
+
+            <li  data-page="../sleep.html">
+                <i class="fa-solid fa-bed"></i>
+                <a href="sleep.html" class="sidebar-link"></a>
+                <span>Sleep Tracker</span>
+                <span class="badge">7h 45m</span>
+            </li>
+
+            <li  data-page="../symptom-checker.html">
+                <i class="fa-solid fa-stethoscope"></i>
+                <a href="symptom-checker.html" class="sidebar-link"></a>
+                <span>Symptom Checker</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-robot"></i>
+                <span>AI Assistant</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Reports</span>
+                <span class="badge">12</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </li>
+
+            <li>
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+        <!-- Top Navbar -->
+
+        <header class="topbar">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text" placeholder="Search...">
+
+            </div>
+
+            <div class="top-icons">
+
+                <i class="fa-regular fa-bell"></i>
+
+                <i class="fa-regular fa-envelope"></i>
+
+                <div class="profile">
+
+                    <img src="https://i.pravatar.cc/50" alt="User">
+
+                    <span>Welcome, User</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Welcome Banner -->
+
+        <section class="banner" id="dashboardTop">
+
+            <div>
+
+                <h1>Hello 👋</h1>
+
+                <h2>Welcome to HealthMate AI</h2>
+
+                <p>
+                    Your personal AI-powered healthcare and wellness assistant.
+                    Monitor your health, analyze symptoms, and stay fit every day.
+                </p>
+
+            </div>
+
+            <img src="doctor.png" alt="Doctor">
+
+        </section>
+
+        <!-- Statistics -->
+
+        <section class="stats" id="statsSection">
+
+            <div class="card">
+
+                <i class="fa-solid fa-heart"></i>
+
+                <h3>Health Score</h3>
+
+                <h1>92%</h1>
+
+                <p>Excellent</p>
+
+            </div>
+
+            <div class="card" id="bmiSection">
+
+                <i class="fa-solid fa-weight-scale"></i>
+
+                <h3>BMI</h3>
+
+                <h1>22.4</h1>
+
+                <p>Normal</p>
+                
+
+            </div>
+
+            <div class="card" id="waterSection">
+
+                <i class="fa-solid fa-droplet"></i>
+
+                <h3>Water Intake</h3>
+
+                <h1>2.3L</h1>
+
+                <p>Goal: 3L</p>
+
+            </div>
+
+            <div class="card" id="sleepSection">
+
+                <i class="fa-solid fa-bed"></i>
+
+                <h3>Sleep</h3>
+
+                <h1>7h 45m</h1>
+
+                <p>Good Sleep</p>
+
+            </div>
+
+        </section>
+
+        <!-- Feature Cards -->
+
+        <section class="features">
+
+            <div class="feature-card" id="symptomSection">
+
+                <i class="fa-solid fa-stethoscope"></i>
+
+                <h3>AI Symptom Checker</h3>
+
+                <p>Analyze your symptoms using AI.</p>
+
+                <button>Open</button>
+
+            </div>
+
+            <div class="feature-card" id="assistantSection">
+
+                <i class="fa-solid fa-robot"></i>
+
+                <h3>AI Health Assistant</h3>
+
+                <p>Ask health questions anytime.</p>
+
+                <button>Chat</button>
+
+            </div>
+
+            <div class="feature-card">
+
+                <i class="fa-solid fa-apple-whole"></i>
+
+                <h3>Diet Recommendation</h3>
+
+                <p>Get personalized meal suggestions.</p>
+
+                <button>View</button>
+
+            </div>
+
+            <div class="feature-card" id="reportsSection">
+
+                <i class="fa-solid fa-file-medical"></i>
+
+                <h3>Health Reports</h3>
+
+                <p>View all your medical reports.</p>
+
+                <button>Open</button>
+
+            </div>
+
+        </section>
+
+        <!-- Analytics -->
+
+        <section class="analytics">
+
+            <div class="chart">
+
+                <h2>Health Analytics</h2>
+
+                <canvas id="healthChart"></canvas>
+
+            </div>
+            <section class="health-summary">
+
+    <div class="summary-card">
+
+        <h3>❤️ Heart Rate</h3>
+
+        <h1>76 BPM</h1>
+
+    </div>
+
+    <div class="summary-card">
+
+        <h3>🩸 Blood Pressure</h3>
+
+        <h1>120/80</h1>
+
+    </div>
+
+    <div class="summary-card">
+
+        <h3>🔥 Calories</h3>
+
+        <h1>1850 kcal</h1>
+
+    </div>
+
+    <div class="summary-card">
+
+        <h3>🚶 Steps</h3>
+
+        <h1>8,450</h1>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+     HEALTH SCORE & PROGRESS RINGS
+========================================= -->
+
+<section class="health-gauges">
+
+    <!-- Health Score -->
+
+    <div class="gauge-card">
+
+        <h2>
+            <i class="fa-solid fa-heart-pulse"></i>
+            Health Score
+        </h2>
+
+        <div class="progress-circle">
+
+            <svg width="180" height="180">
+
+                <circle
+                    class="bg"
+                    cx="90"
+                    cy="90"
+                    r="70">
+                </circle>
+
+                <circle
+                    class="progress health-progress"
+                    cx="90"
+                    cy="90"
+                    r="70">
+                </circle>
+
+            </svg>
+
+            <div class="circle-text">
+
+                <h1 id="healthPercent">92%</h1>
+
+                <p>Excellent</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Water Intake -->
+
+    <div class="gauge-card">
+
+        <h3>
+            <i class="fa-solid fa-glass-water"></i>
+            Water Intake
+        </h3>
+
+        <div class="mini-circle">
+
+            <svg width="120" height="120">
+
+                <circle
+                    class="bg"
+                    cx="60"
+                    cy="60"
+                    r="45">
+                </circle>
+
+                <circle
+                    class="progress water-progress"
+                    cx="60"
+                    cy="60"
+                    r="45">
+                </circle>
+
+            </svg>
+
+            <span id="waterPercent">76%</span>
+
+        </div>
+
+    </div>
+
+    <!-- Sleep -->
+
+    <div class="gauge-card">
+
+        <h3>
+            <i class="fa-solid fa-bed"></i>
+            Sleep Goal
+        </h3>
+
+        <div class="mini-circle">
+
+            <svg width="120" height="120">
+
+                <circle
+                    class="bg"
+                    cx="60"
+                    cy="60"
+                    r="45">
+                </circle>
+
+                <circle
+                    class="progress sleep-progress"
+                    cx="60"
+                    cy="60"
+                    r="45">
+                </circle>
+
+            </svg>
+
+            <span id="sleepPercent">85%</span>
+
+        </div>
+
+    </div>
+
+    <!-- Steps -->
+
+    <div class="gauge-card">
+
+        <h3>
+            <i class="fa-solid fa-person-walking"></i>
+            Daily Steps
+        </h3>
+
+        <div class="mini-circle">
+
+            <svg width="120" height="120">
+
+                <circle
+                    class="bg"
+                    cx="60"
+                    cy="60"
+                    r="45">
+                </circle>
+
+                <circle
+                    class="progress step-progress"
+                    cx="60"
+                    cy="60"
+                    r="45">
+                </circle>
+
+            </svg>
+
+            <span id="stepPercent">68%</span>
+
+        </div>
+
+    </div>
+
+    <!-- Calories -->
+
+    <div class="gauge-card">
+
+        <h3>
+            <i class="fa-solid fa-fire"></i>
+            Calories Burned
+        </h3>
+
+        <div class="mini-circle">
+
+            <svg width="120" height="120">
+
+                <circle
+                    class="bg"
+                    cx="60"
+                    cy="60"
+                    r="45">
+                </circle>
+
+                <circle
+                    class="progress calorie-progress"
+                    cx="60"
+                    cy="60"
+                    r="45">
+                </circle>
+
+            </svg>
+
+            <span id="caloriePercent">60%</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+     PART 5E.1
+     AI SYMPTOM CHECKER
+========================================= -->
+
+<section class="symptom-checker">
+
+    <div class="symptom-card">
+
+        <div class="card-header">
+
+            <h2>
+                <i class="fa-solid fa-stethoscope"></i>
+                AI Symptom Checker
+            </h2>
+
+            <span class="ai-badge">
+                AI Powered
+            </span>
+
+        </div>
+
+        <div class="symptom-form">
+
+            <!-- Symptoms -->
+
+            <div class="form-group">
+
+                <label>
+                    Symptoms
+                </label>
+
+                <textarea
+                    id="symptoms"
+                    rows="5"
+                    placeholder="Example: Fever, Cough, Headache, Body Pain"></textarea>
+
+            </div>
+
+            <!-- Age -->
+
+            <div class="form-group">
+
+                <label>
+                    Age
+                </label>
+
+                <input
+                    type="number"
+                    id="age"
+                    min="1"
+                    max="120"
+                    placeholder="Enter your age">
+
+            </div>
+
+            <!-- Gender -->
+
+            <div class="form-group">
+
+                <label>
+                    Gender
+                </label>
+
+                <select id="gender">
+
+                    <option value="">
+                        Select Gender
+                    </option>
+
+                    <option value="Male">
+                        Male
+                    </option>
+
+                    <option value="Female">
+                        Female
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Duration -->
+
+            <div class="form-group">
+
+                <label>
+                    Symptoms Duration
+                </label>
+
+                <select id="duration">
+
+                    <option value="">
+                        Select Duration
+                    </option>
+
+                    <option>Today</option>
+
+                    <option>1–2 Days</option>
+
+                    <option>3–5 Days</option>
+
+                    <option>More than a Week</option>
+
+                </select>
+
+            </div>
+
+            <!-- Severity -->
+
+            <div class="form-group">
+
+                <label>
+                    Severity
+                    (<span id="severityValue">5</span>/10)
+                </label>
+
+                <input
+                    type="range"
+                    id="severity"
+                    min="1"
+                    max="10"
+                    value="5">
+
+            </div>
+
+            <!-- Analyze Button -->
+
+            <button id="analyzeSymptoms">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                Analyze Symptoms
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================
+         AI RESULT CARD
+    =========================== -->
+
+    <div class="result-card">
+
+        <div class="card-header">
+
+            <h2>
+
+                <i class="fa-solid fa-robot"></i>
+
+                AI Analysis
+
+            </h2>
+
+        </div>
+
+        <div id="analysisResult">
+
+            <div class="placeholder">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+                <h3>
+
+                    Your health analysis will appear here.
+
+                </h3>
+
+                <p>
+
+                    Enter your symptoms and click
+                    <strong>Analyze Symptoms</strong>.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+            <div class="activity">
+
+                <h2>Recent Activity</h2>
+
+                <ul>
+
+                    <li>✔ BMI calculated successfully.</li>
+
+                    <li>✔ Water goal updated.</li>
+
+                    <li>✔ AI analyzed symptoms.</li>
+
+                    <li>✔ Sleep record added.</li>
+
+                    <li>✔ Health report downloaded.</li>
+
+                </ul>
+
+            </div>
+
+        </section>
+<!-- ==========================
+     MEDICINE REMINDER &
+     APPOINTMENT SECTION
+========================== -->
+
+<section class="health-tools">
+
+    <!-- Medicine Reminder -->
+
+    <div class="medicine-card">
+
+        <div class="card-header">
+            <h2>
+                <i class="fa-solid fa-pills"></i>
+                Medicine Reminder
+            </h2>
+        </div>
+
+        <div class="medicine-form">
+
+            <input
+                type="text"
+                id="medicineName"
+                placeholder="Medicine Name">
+
+            <input
+                type="time"
+                id="medicineTime">
+
+            <button id="addMedicine">
+                <i class="fa-solid fa-plus"></i>
+                Add Reminder
+            </button>
+
+        </div>
+
+        <div class="medicine-list">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Medicine</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="medicineTable">
+
+                    <tr>
+
+                        <td>Vitamin C</td>
+
+                        <td>08:00 AM</td>
+
+                        <td>
+
+                            <span class="taken">
+
+                                Taken
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Paracetamol</td>
+
+                        <td>02:00 PM</td>
+
+                        <td>
+
+                            <span class="pending">
+
+                                Pending
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Appointment Card -->
+
+    <div class="appointment-card">
+
+        <div class="card-header">
+
+            <h2>
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                Upcoming Appointment
+
+            </h2>
+
+        </div>
+
+        <div class="appointment-details">
+
+            <div class="doctor">
+
+                <img src="https://i.pravatar.cc/100?img=15" alt="Doctor">
+
+                <div>
+
+                    <h3>Dr. Sarah Johnson</h3>
+
+                    <p>Cardiologist</p>
+
+                </div>
+
+            </div>
+
+            <div class="appointment-info">
+
+                <p>
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    15 August 2026
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    10:30 AM
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    HealthMate Medical Center
+
+                </p>
+
+            </div>
+
+            <button id="joinAppointment">
+
+                <i class="fa-solid fa-video"></i>
+
+                Join Appointment
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+     MINI CALENDAR
+========================== -->
+
+<section class="calendar-section">
+
+    <div class="calendar-card">
+
+        <div class="calendar-header">
+
+            <button id="prevMonth">
+
+                <i class="fa-solid fa-angle-left"></i>
+
+            </button>
+
+            <h2 id="calendarTitle">
+
+                August 2026
+
+            </h2>
+
+            <button id="nextMonth">
+
+                <i class="fa-solid fa-angle-right"></i>
+
+            </button>
+
+        </div>
+
+        <table class="calendar">
+
+            <thead>
+
+                <tr>
+
+                    <th>Sun</th>
+                    <th>Mon</th>
+                    <th>Tue</th>
+                    <th>Wed</th>
+                    <th>Thu</th>
+                    <th>Fri</th>
+                    <th>Sat</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="calendarBody">
+
+                <!-- Filled by JavaScript -->
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+<!-- ==========================
+     FLOATING AI CHATBOT
+========================== -->
+
+<div class="chatbot-container">
+
+    <!-- Chat Button -->
+
+    <div class="chat-toggle" id="chatToggle">
+
+        <i class="fa-solid fa-robot"></i>
+
+    </div>
+
+    <!-- Chat Box -->
+
+    <div class="chat-box" id="chatBox">
+
+        <div class="chat-header">
+
+            <div class="chat-title">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+                <div>
+                    <h3>HealthMate AI</h3>
+                    <small>AI Healthcare Assistant</small>
+                </div>
+
+            </div>
+
+            <div class="backend-status" id="backendStatus">
+                Backend status: checking...
+            </div>
+
+            <button id="closeChat">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <!-- Chat Body -->
+
+        <div class="chat-body" id="chatBody">
+
+            <div class="bot-message">
+
+                <div class="icon">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                </div>
+
+                <div class="message">
+
+                    👋 Hello! I'm your AI Healthcare Assistant.
+
+                    <br><br>
+
+                    Ask me anything about:
+
+                    <ul>
+
+                        <li>🩺 Symptoms</li>
+
+                        <li>💊 Medicines</li>
+
+                        <li>🍎 Diet</li>
+
+                        <li>😴 Sleep</li>
+
+                        <li>💧 Water Intake</li>
+
+                        <li>❤️ Wellness Tips</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Chat Suggestions -->
+
+        <div class="quick-questions">
+
+            <button class="quick-btn">BMI Calculator</button>
+
+            <button class="quick-btn">Diet Plan</button>
+
+            <button class="quick-btn">Symptoms</button>
+
+            <button class="quick-btn">Water Goal</button>
+
+        </div>
+
+        <!-- Chat Input -->
+
+        <div class="chat-input">
+
+            <input
+                type="text"
+                id="userMessage"
+                placeholder="Type your health question..."
+            >
+
+            <button id="sendMessage">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- =========================================
+     NOTIFICATION PANEL
+========================================= -->
+
+<section class="notification-section">
+
+    <div class="notification-card">
+
+        <div class="notification-header">
+
+            <h2>
+                <i class="fa-solid fa-bell"></i>
+                Notifications
+            </h2>
+
+            <button id="clearNotifications">
+                Clear All
+            </button>
+
+        </div>
+
+        <div class="notification-list" id="notificationList">
+
+            <div class="notification-item unread">
+
+                <i class="fa-solid fa-pills"></i>
+
+                <div>
+
+                    <h4>Medicine Reminder</h4>
+
+                    <p>Vitamin C at 08:00 AM</p>
+
+                </div>
+
+                <span>Now</span>
+
+            </div>
+
+            <div class="notification-item">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                <div>
+
+                    <h4>Doctor Appointment</h4>
+
+                    <p>Tomorrow at 10:30 AM</p>
+
+                </div>
+
+                <span>1 Day</span>
+
+            </div>
+
+            <div class="notification-item">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+                <div>
+
+                    <h4>Health Score Updated</h4>
+
+                    <p>Your health score is now 92%</p>
+
+                </div>
+
+                <span>Today</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+     SETTINGS MODAL
+========================================= -->
+
+<div class="settings-modal" id="settingsModal">
+
+    <div class="settings-content">
+
+        <div class="settings-header">
+
+            <h2>
+
+                <i class="fa-solid fa-gear"></i>
+
+                Dashboard Settings
+
+            </h2>
+
+            <button id="closeSettings">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <form id="settingsForm">
+
+            <div class="setting-group">
+
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    id="userName"
+                    placeholder="Enter your name">
+
+            </div>
+
+            <div class="setting-group">
+
+                <label>Email Address</label>
+
+                <input
+                    type="email"
+                    id="userEmail"
+                    placeholder="Enter email">
+
+            </div>
+
+            <div class="setting-group">
+
+                <label>Daily Water Goal (Liters)</label>
+
+                <input
+                    type="number"
+                    id="waterGoal"
+                    value="3"
+                    min="1"
+                    max="10">
+
+            </div>
+
+            <div class="setting-group">
+
+                <label>Daily Sleep Goal (Hours)</label>
+
+                <input
+                    type="number"
+                    id="sleepGoal"
+                    value="8"
+                    min="4"
+                    max="12">
+
+            </div>
+
+            <div class="setting-group">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="notificationToggle"
+                        checked>
+
+                    Enable Notifications
+
+                </label>
+
+            </div>
+
+            <div class="setting-group">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="darkModeToggle">
+
+                    Enable Dark Mode
+
+                </label>
+
+            </div>
+
+            <button
+                type="submit"
+                id="saveSettings">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Save Settings
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+     FLOATING SETTINGS BUTTON
+========================================= -->
+
+<button class="settings-fab" id="openSettings">
+
+    <i class="fa-solid fa-sliders"></i>
+
+</button>
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="chart.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

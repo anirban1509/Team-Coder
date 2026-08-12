@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Water Tracker | AI HealthCare</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Water Tracker CSS -->
+    <link rel="stylesheet" href="water.css">
+
+</head>
+
+
+<body>
+
+    <!-- =====================================
+         NAVBAR
+    ====================================== -->
+
+    <nav class="water-navbar">
+
+        <div class="brand">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            <span>AI HealthCare</span>
+
+        </div>
+
+
+        <div class="nav-right">
+
+            <a href="dashboard.html">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Dashboard
+
+            </a>
+
+
+            <button
+                id="themeToggle"
+                class="theme-button"
+                title="Toggle dark mode"
+            >
+
+                <i class="fa-solid fa-moon"></i>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================
+         MAIN CONTAINER
+    ====================================== -->
+
+    <main class="water-container">
+
+
+        <!-- HEADER -->
+
+        <section class="water-header">
+
+            <div class="header-icon">
+
+                <i class="fa-solid fa-droplet"></i>
+
+            </div>
+
+            <h1>Water Tracker</h1>
+
+            <p>
+                Stay hydrated and keep track of your
+                daily water intake.
+            </p>
+
+        </section>
+
+
+
+        <!-- =====================================
+             DAILY WATER SUMMARY
+        ====================================== -->
+
+        <section class="water-summary card">
+
+            <div class="section-heading">
+
+                <i class="fa-solid fa-droplet"></i>
+
+                <h2>Today's Hydration</h2>
+
+            </div>
+
+
+            <div class="water-summary-content">
+
+
+                <!-- WATER CIRCLE -->
+
+                <div class="water-circle">
+
+                    <div class="circle-content">
+
+                        <i class="fa-solid fa-droplet"></i>
+
+                        <span id="waterAmount">
+                            0
+                        </span>
+
+                        <small>
+                            ml
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- WATER GOAL -->
+
+                <div class="water-goal">
+
+                    <h3>
+
+                        Daily Goal:
+                        <strong id="goalDisplay">
+                            2500 ml
+                        </strong>
+
+                    </h3>
+
+
+                    <div class="progress-container">
+
+                        <div
+                            id="waterProgress"
+                            class="progress-bar"
+                            style="width: 0%"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="progress-info">
+
+                        <span id="waterPercent">
+                            0% completed
+                        </span>
+
+                        <span id="remainingWater">
+                            2500 ml remaining
+                        </span>
+
+                    </div>
+
+
+                    <p
+                        id="waterStatus"
+                        class="water-status"
+                    >
+                        Start tracking your water intake today.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             ADD WATER
+        ====================================== -->
+
+        <section class="add-water card">
+
+            <div class="section-heading">
+
+                <i class="fa-solid fa-plus"></i>
+
+                <h2>Add Water</h2>
+
+            </div>
+
+
+            <p class="description">
+
+                Select the amount of water you just drank.
+
+            </p>
+
+
+            <div class="water-buttons">
+
+
+                <button
+                    class="water-button"
+                    data-amount="250"
+                >
+
+                    <i class="fa-solid fa-glass-water"></i>
+
+                    <span>250 ml</span>
+
+                </button>
+
+
+                <button
+                    class="water-button"
+                    data-amount="500"
+                >
+
+                    <i class="fa-solid fa-glass-water"></i>
+
+                    <span>500 ml</span>
+
+                </button>
+
+
+                <button
+                    class="water-button"
+                    data-amount="750"
+                >
+
+                    <i class="fa-solid fa-bottle-water"></i>
+
+                    <span>750 ml</span>
+
+                </button>
+
+
+                <button
+                    class="water-button"
+                    data-amount="1000"
+                >
+
+                    <i class="fa-solid fa-bottle-water"></i>
+
+                    <span>1000 ml</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- CUSTOM AMOUNT -->
+
+            <div class="custom-water">
+
+                <label for="customAmount">
+
+                    Custom Amount
+
+                </label>
+
+
+                <div class="custom-input">
+
+                    <input
+                        type="number"
+                        id="customAmount"
+                        placeholder="Enter amount"
+                        min="1"
+                    >
+
+                    <span>ml</span>
+
+
+                    <button
+                        id="addCustomWater"
+                    >
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Add
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <p
+                id="waterMessage"
+                class="water-message"
+            ></p>
+
+        </section>
+
+
+
+        <!-- =====================================
+             WATER LOG
+        ====================================== -->
+
+        <section class="water-log card">
+
+            <div class="section-heading">
+
+                <i class="fa-solid fa-list"></i>
+
+                <h2>Today's Water Log</h2>
+
+            </div>
+
+
+            <div id="waterLogList">
+
+                <div class="empty-log">
+
+                    <i class="fa-solid fa-droplet"></i>
+
+                    <p>
+                        No water logged yet.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             DAILY GOAL
+        ====================================== -->
+
+        <section class="goal-setting card">
+
+            <div class="section-heading">
+
+                <i class="fa-solid fa-bullseye"></i>
+
+                <h2>Daily Water Goal</h2>
+
+            </div>
+
+
+            <p class="description">
+
+                Set your personal daily hydration goal.
+
+            </p>
+
+
+            <div class="goal-input">
+
+                <input
+                    type="number"
+                    id="goalInput"
+                    value="2500"
+                    min="500"
+                    step="100"
+                >
+
+                <span>ml</span>
+
+
+                <button id="saveGoal">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Save Goal
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             HYDRATION TIPS
+        ====================================== -->
+
+        <section class="water-tips">
+
+            <h2>
+                Hydration Tips
+            </h2>
+
+
+            <div class="tips-grid">
+
+
+                <div class="tip-card">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    <h3>
+                        Drink Regularly
+                    </h3>
+
+                    <p>
+                        Sip water throughout the day
+                        instead of waiting until you
+                        feel very thirsty.
+                    </p>
+
+                </div>
+
+
+                <div class="tip-card">
+
+                    <i class="fa-solid fa-sun"></i>
+
+                    <h3>
+                        Stay Hydrated
+                    </h3>
+
+                    <p>
+                        Remember to drink more fluids
+                        during hot weather or exercise.
+                    </p>
+
+                </div>
+
+
+                <div class="tip-card">
+
+                    <i class="fa-solid fa-bottle-water"></i>
+
+                    <h3>
+                        Carry a Bottle
+                    </h3>
+
+                    <p>
+                        Keeping a water bottle nearby
+                        can make hydration easier.
+                    </p>
+
+                </div>
+
+
+                <div class="tip-card">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    <h3>
+                        Build a Routine
+                    </h3>
+
+                    <p>
+                        Make drinking water part of
+                        your daily wellness routine.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             DISCLAIMER
+        ====================================== -->
+
+        <div class="water-disclaimer">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <p>
+
+                Water tracking is intended for general
+                wellness purposes. Individual hydration
+                needs can vary based on many factors.
+
+            </p>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- JavaScript -->
+
+    <script src="water.js"></script>
+
+</body>
+
+</html>

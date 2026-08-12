@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BMI Calculator | AI Healthcare & Wellness</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- BMI CSS -->
+    <link rel="stylesheet" href="bmi.css">
+
+</head>
+
+<body>
+
+    <!-- ================================
+         NAVBAR
+    ================================= -->
+
+    <nav class="bmi-navbar">
+
+        <div class="navbar-left">
+
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                AI HealthCare
+            </div>
+
+        </div>
+
+        <div class="navbar-right">
+
+            <button
+                class="back-dashboard"
+                onclick="goToDashboard()">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Dashboard
+
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================================
+         MAIN CONTAINER
+    ================================= -->
+
+    <main class="bmi-container">
+
+        <!-- INTRODUCTION -->
+
+        <section class="bmi-intro">
+
+            <div class="intro-icon">
+
+                <i class="fa-solid fa-weight-scale"></i>
+
+            </div>
+
+            <h1>BMI Calculator</h1>
+
+            <p>
+                Calculate your Body Mass Index and understand
+                your current weight category.
+            </p>
+
+        </section>
+
+
+        <!-- ================================
+             CALCULATOR
+        ================================= -->
+
+        <section class="bmi-wrapper">
+
+            <!-- INPUT CARD -->
+
+            <div class="bmi-card calculator-card">
+
+                <div class="card-title">
+
+                    <i class="fa-solid fa-calculator"></i>
+
+                    <h2>Enter Your Details</h2>
+
+                </div>
+
+
+                <!-- Height -->
+
+                <div class="bmi-input-group">
+
+                    <label for="height">
+
+                        <i class="fa-solid fa-ruler-vertical"></i>
+
+                        Height
+
+                    </label>
+
+                    <div class="input-with-unit">
+
+                        <input
+                            type="number"
+                            id="height"
+                            placeholder="Enter height"
+                            min="50"
+                            max="250"
+                            step="0.1"
+                        >
+
+                        <span>cm</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Weight -->
+
+                <div class="bmi-input-group">
+
+                    <label for="weight">
+
+                        <i class="fa-solid fa-weight-scale"></i>
+
+                        Weight
+
+                    </label>
+
+                    <div class="input-with-unit">
+
+                        <input
+                            type="number"
+                            id="weight"
+                            placeholder="Enter weight"
+                            min="10"
+                            max="300"
+                            step="0.1"
+                        >
+
+                        <span>kg</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Age -->
+
+                <div class="bmi-input-group">
+
+                    <label for="bmiAge">
+
+                        <i class="fa-solid fa-calendar"></i>
+
+                        Age
+
+                    </label>
+
+                    <input
+                        type="number"
+                        id="bmiAge"
+                        placeholder="Enter age"
+                        min="2"
+                        max="120"
+                    >
+
+                </div>
+
+
+                <!-- Gender -->
+
+                <div class="bmi-input-group">
+
+                    <label for="bmiGender">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        Gender
+
+                    </label>
+
+                    <select id="bmiGender">
+
+                        <option value="">
+                            Select Gender
+                        </option>
+
+                        <option value="male">
+                            Male
+                        </option>
+
+                        <option value="female">
+                            Female
+                        </option>
+
+                        <option value="other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Calculate -->
+
+                <button
+                    id="calculateBMI"
+                    class="calculate-btn">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    Calculate BMI
+
+                </button>
+
+
+                <button
+                    id="clearBMI"
+                    class="clear-btn">
+
+                    <i class="fa-solid fa-rotate-left"></i>
+
+                    Clear
+
+                </button>
+
+            </div>
+
+
+            <!-- ================================
+                 RESULT CARD
+            ================================= -->
+
+            <div class="bmi-card result-card">
+
+                <div class="card-title">
+
+                    <i class="fa-solid fa-heart-pulse"></i>
+
+                    <h2>Your BMI Result</h2>
+
+                </div>
+
+
+                <!-- Initial Result -->
+
+                <div
+                    id="bmiPlaceholder"
+                    class="bmi-placeholder">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    <h3>
+                        Your result will appear here
+                    </h3>
+
+                    <p>
+                        Enter your height and weight
+                        to calculate your BMI.
+                    </p>
+
+                </div>
+
+
+                <!-- Actual Result -->
+
+                <div
+                    id="bmiResult"
+                    class="bmi-result"
+                    style="display:none;">
+
+                    <div class="bmi-number">
+
+                        <span id="bmiValue">
+                            0.0
+                        </span>
+
+                        <small>
+                            BMI
+                        </small>
+
+                    </div>
+
+
+                    <div
+                        id="bmiCategory"
+                        class="bmi-category">
+
+                        Normal Weight
+
+                    </div>
+
+
+                    <!-- BMI Scale -->
+
+                    <div class="bmi-scale">
+
+                        <div class="scale-bar">
+
+                            <span class="underweight"></span>
+
+                            <span class="normal"></span>
+
+                            <span class="overweight"></span>
+
+                            <span class="obese"></span>
+
+                        </div>
+
+                        <div class="scale-labels">
+
+                            <span>Underweight</span>
+
+                            <span>Normal</span>
+
+                            <span>Overweight</span>
+
+                            <span>Obese</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Health Message -->
+
+                    <div
+                        id="bmiMessage"
+                        class="bmi-message">
+
+                    </div>
+
+
+                    <!-- Recommendation -->
+
+                    <div class="bmi-recommendation">
+
+                        <h3>
+
+                            <i class="fa-solid fa-lightbulb"></i>
+
+                            Wellness Recommendation
+
+                        </h3>
+
+                        <p id="bmiRecommendation"></p>
+
+                    </div>
+
+
+                    <!-- Save -->
+
+                    <button
+                        id="saveBMI"
+                        class="save-bmi-btn">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        Save to Dashboard
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================
+             BMI INFORMATION
+        ================================= -->
+
+        <section class="bmi-info">
+
+            <h2>
+                Understanding BMI
+            </h2>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </div>
+
+                    <h3>Underweight</h3>
+
+                    <p>
+                        BMI below 18.5
+                    </p>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <h3>Normal</h3>
+
+                    <p>
+                        BMI 18.5 – 24.9
+                    </p>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-arrow-up"></i>
+                    </div>
+
+                    <h3>Overweight</h3>
+
+                    <p>
+                        BMI 25 – 29.9
+                    </p>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+
+                    <h3>Obese</h3>
+
+                    <p>
+                        BMI 30 or above
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DISCLAIMER -->
+
+        <div class="bmi-disclaimer">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <p>
+                BMI is a screening measure and does not directly
+                diagnose health conditions. For personalized
+                medical advice, consult a qualified healthcare
+                professional.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================================
+         JAVASCRIPT
+    ================================= -->
+
+    <script src="bmi.js"></script>
+
+</body>
+
+</html>
